@@ -1,4 +1,3 @@
-
 console.info("Skripta za web sajt je pokrenuta.");
 
 jQuery(($) => {
@@ -6,6 +5,7 @@ jQuery(($) => {
     Object.assign(Url, { WOT: ["https://static.mywot.com/", "https://www.mywot.com/"], MicrosoftSupport: "https://support.microsoft.com/sr-latn-rs/help/", Linux: ["https://mxlinux.org/", "https://www.debian.org/"], IP2Location: ["https://www.ip2location.com/", "https://tools.ip2location.com/"], MUPRSpske: "https://mup.vladars.rs/" });
     const GitHubUrl = "https://raw.githubusercontent.com/";
     const MUPRSrpskeCyberText = "MUP R. Srpske - Uprava krim. policije - Jedinica za visokotehnološki kriminalitet";
+    const TeamViewerQSText = "TeamViewer za Podršku na daljinu";
     $.getScript("https://keepandroidopen.org/banner.js?size=mini&id=KAOalert&hidebutton=on");
     switch (location.pathname) {
         case "/it_news.html":
@@ -25,12 +25,12 @@ jQuery(($) => {
     $("head").each((i, e) => {
         $(e).prepend($("<base>").attr("href", location.origin));
         // $(this).prepend("<base href=file:///D:/company/>");
-        $(e).append($("<meta>").attr({ "name": "copyright", "content": "DobojCaffe.com & Servis računara &quot;BALEŠEVIĆ&quot; &copy;" + new Date().getFullYear() }), $("<meta>").attr({ "name": "GENERATOR", "content": "Visual Studio Code 1.146.0" }));
+        $(e).append($("<meta>").attr({ "name": "copyright", "content": "DobojCaffe.com & Servis računara &quot;BALEŠEVIĆ&quot; &copy;" + year }), $("<meta>").attr({ "name": "GENERATOR", "content": "Visual Studio Code 1.148.0" }));
         $(e).append($.getScript(Url.WOT[0] + 'website_owners_badges/websiteOwnersBadge.js'));
     });
     ($("li.nav-item.dropdown").hasClass("active")) ? /*$("head").prepend($("<title></title>").text(".::Servis računara B@LESHEVICH:: - ::" + $("li.breadcrumb-item:eq(1)").text() + ":: - ::" + $("li.breadcrumb-item:last").text() + "::."))*/document.title = ".::Servis računara B@LESHEVICH:: - ::" + $("li.breadcrumb-item:eq(1)").text() + ":: - ::" + $("li.breadcrumb-item:last").text() + "::." : /*$("head").prepend($("<title></title>").text(".::Servis računara B@LESHEVICH:: - ::" + $("li.breadcrumb-item:last").text() + "::."));*/ document.title = ".::Servis računara B@LESHEVICH:: - ::" + $("li.breadcrumb-item:last").text() + "::.";
     $("div.card#hosting_banner > div.card-body").children("a").attr({ "hreflang": "sr-YU", "target": "_blank", "rel": "alternate" }).wrapInner($("<img>").addClass("d-block mx-auto img-fluid").attr({ "alt": "Web hosting by DobojCaffe.com", "loading": "eager", "crossorigin": "anonymous" }));
-    (moment().isBetween("2026-01-16", "2026-12-02")) ? $("div.card#hosting_banner img").attr("src", Url.CDN[0] + "gh/BaleshSrle/misc/banner/img/docaffe.jpg").one("error", function () { this.src = GitHubUrl + "BaleshSrle/misc/refs/heads/main/banner/img/docaffe.jpg" }) : $("div.card#hosting_banner img").attr("src", Url.CDN[0] + "gh/BaleshSrle/misc/banner/img/dobojcaffe.png").one("error", function () { this.src = GitHubUrl + "BaleshSrle/misc/refs/heads/main/banner/img/dobojcaffe.png" });
+    (moment().isBetween(year + "-01-16", year + "-12-02", undefined, "[]")) ? $("div.card#hosting_banner img").attr("src", Url.CDN[0] + "gh/BaleshSrle/misc/banner/img/docaffe.jpg").one("error", function () { this.src = GitHubUrl + "BaleshSrle/misc/refs/heads/main/banner/img/docaffe.jpg" }) : $("div.card#hosting_banner img").attr("src", Url.CDN[0] + "gh/BaleshSrle/misc/banner/img/dobojcaffe.png").one("error", function () { this.src = GitHubUrl + "BaleshSrle/misc/refs/heads/main/banner/img/dobojcaffe.png" });
     $("header").each((i, e) => {
         $(e).children("a").addClass("text-decoration-none text-body ml-md-1").prepend($("<img>").addClass("border-0 img-fluid").css("margin", "3px 0px").attr({ "src": "images/baleshevichcompany2.png", "alt": "Servis računara 'BALEŠEVIĆ'" }));
         $(e).find("p").addClass("small ml-md-1").text("Uvijek u službi korisnika i računara");
@@ -81,13 +81,20 @@ jQuery(($) => {
     });
     //$("div.col-sm-6.col-xl-8").addClass("my-2 px-md-2");
     $("article").each((i, e) => {
-        $(e).find("a[href^='https']").attr("target", "_blank");
+        $(e).find("a[href^='https']").attr("target", "_blank").not("[rel]").attr("rel", "external");
+        $(e).children("iframe").addClass("border-0 w-100").height(741);
+        $(e).find("ul").addClass("list-group list-group-flush").children("li").addClass("list-group-item");
+        $(e).find("img[src*='teamviewer']").attr({ "width": "200", "height": "125", "alt": TeamViewerQSText, "title": TeamViewerQSText, "loading": "lazy", "crossorigin": "anonymous" }).addClass("border border-0 img-fluid d-block").removeAttr("style").after($("<span></span>").addClass("text-white font-weight-bold text-center position-absolute d-block").css({ "top": "74.5px", "cursor": "pointer", "font": "15px Arial", "line-height": "1.2em" }).width(190).text("Korištenje TeamViewer-a za Podršku na daljinu!")).parents("div:first").width(200).height(125).addClass("position-relative mx-auto my-3");
+        $(e).find("img").filter("[src*='Code'],[src*='html5'],[src*='CSS3'],[src*='fontawesome']").addClass("mx-1 my-0 align-middle").removeAttr("style");
+        $(e).find("img").filter("[src*='ccleaner'],[src*='Joomla'],[src*='wordpress'],[src*='bootstrap'],[src*='jquery'],[src*='ablon']").addClass("ml-1 my-0 align-middle").removeAttr("style");
+        $(e).find("i.bi-skype").addClass("text-muted");
+        $(e).children("div.carousel").addClass("slide carousel-fade").attr({ "data-touch": false, "data-ride": "carousel" });
     }).addClass("col-sm-6 col-xl-8 my-2 px-md-2");
-    $("p.small").each((i, e) => {
-        $(e).find("img").filter("[alt$='Visual Studio Code'],[alt$='HTML5'],[alt$='CSS3'],[alt$='Font Awesome']").addClass("my-0 mx-1 align-text-top").removeAttr("style");
-        $(e).find("img.StaticBadge").filter("[alt$='Joomla'],[alt$='Bootstrap'],[alt$='WordPress'],[alt$='jQuery'],[alt$='šablon']").addClass("my-0 ml-1 align-text-top").removeAttr("style");
-        $(e).children("i.bi-skype").addClass("text-muted");
-    });
+    // $("p.small").each((i, e) => {
+    //     $(e).find("img").filter("[alt$='Visual Studio Code'],[alt$='HTML5'],[alt$='CSS3'],[alt$='Font Awesome']").addClass("my-0 mx-1 align-text-top").removeAttr("style");
+    //     $(e).find("img.StaticBadge").filter("[alt$='Joomla'],[alt$='Bootstrap'],[alt$='WordPress'],[alt$='jQuery'],[alt$='šablon']").addClass("my-0 ml-1 align-text-top").removeAttr("style");
+    //     $(e).children("i.bi-skype").addClass("text-muted");
+    // });
     $("object[name='CCleaner'],img[alt$='CCleaner']").addClass("my-0 ml-1 align-text-top").removeAttr("style");
     $("div.carousel").filter("#MediaPlayer, #WebBrowser, #microsoft").carousel({
         interval: 3000,
@@ -160,7 +167,7 @@ jQuery(($) => {
         $("footer > div:eq(1)").addClass("flex-grow-1 small h6 my-sm-1 my-md-0");
         $("footer p").not(":last").addClass("mb-1");
         $("footer p:eq(0)").text("Friendly Word processing, Spreadsheets and Presentation software.").prepend($("<a></a>").attr({ "href": "https://d.wps.com", "title": "Free Office Suite" }).text("Free WPS Office Suite").addClass("mr-1"));
-        $("footer p:eq(1)").html("&copy;&nbsp;" + new Date().getFullYear() + ".&nbsp;<a href='../'>.::Servis računara B@LESHEVICH::.</a> &amp; <a title='DobojCaffe' href='https://dobojcaffe.com/' hreflang='sr-BA'>DobojCaffe</a><!--<br>Ova stranica je kreirana pomoću<a href='https://getbootstrap.com/'><img src='" + Url.Badges[0] + "badge/logo-Bootstrap-7952b3?logo=bootstrap&label=&labelColor=555555&logoColor=white' alt='Bootstrap'></a>,<a href='https://www.jsdelivr.com/'><img src='" + Url.Badges[0] + "badge/logo-jsDelivr-e84d3d?logo=jsdelivr&label=&labelColor=555555&logoColor=white' alt='jsDelivr'></a>, <a href='https://cdnjs.com' class='text-decoration-none'><strong>cdnjs</strong></a> ,<img src='" + Url.Badges[0] + "badge/logo-HTML5-e34f26?logo=html5&label=&labelColor=555555&logoColor=white' alt='HTML5'>i<img src='" + Url.Badges[0] + "badge/logo-CSS3-1572b6?logo=css3&label=&labelColor=555555&logoColor=white' alt='CSS'>kodova i <a href='https://icons.getbootstrap.com' class='text-decoration-none'><strong>Bootstrap ikonica</strong></a>-->.");
+        $("footer p:eq(1)").html("&copy;&nbsp;" + year + ".&nbsp;<a href='../'>.::Servis računara B@LESHEVICH::.</a> &amp; <a title='DobojCaffe' href='https://dobojcaffe.com/' hreflang='sr-BA'>DobojCaffe</a><!--<br>Ova stranica je kreirana pomoću<a href='https://getbootstrap.com/'><img src='" + Url.Badges[0] + "badge/logo-Bootstrap-7952b3?logo=bootstrap&label=&labelColor=555555&logoColor=white' alt='Bootstrap'></a>,<a href='https://www.jsdelivr.com/'><img src='" + Url.Badges[0] + "badge/logo-jsDelivr-e84d3d?logo=jsdelivr&label=&labelColor=555555&logoColor=white' alt='jsDelivr'></a>, <a href='https://cdnjs.com' class='text-decoration-none'><strong>cdnjs</strong></a> ,<img src='" + Url.Badges[0] + "badge/logo-HTML5-e34f26?logo=html5&label=&labelColor=555555&logoColor=white' alt='HTML5'>i<img src='" + Url.Badges[0] + "badge/logo-CSS3-1572b6?logo=css3&label=&labelColor=555555&logoColor=white' alt='CSS'>kodova i <a href='https://icons.getbootstrap.com' class='text-decoration-none'><strong>Bootstrap ikonica</strong></a>-->.");
         $("footer p:eq(3)").addClass("mb-0").text("Ovaj sajt je zaštićen pomoću zaštitnog zida koji je kreiran pomoću sajta").append($("<img>").attr({ "src": Url.Badges[0] + "badge/IP2Location-084e8f", "alt": "IP2Location" }).addClass("ml-1 align-middle").wrap($("<a></a>").attr({ "href": Url.IP2Location[0], "hreflang": "en", "target": "_blank" })));
         $("footer a").not(":eq(1)").attr("target", "_blank");
         //$("footer img").filter("[alt='Bootstrap'],[alt='jsDelivr'],[alt='HTML5'],img[alt='CSS']").addClass("my-0 mx-1 align-text-top").removeAttr("style");

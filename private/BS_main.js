@@ -3,6 +3,7 @@
 console.info("Glavna skripta je pokrenuta.");
 const Url = {};
 const Version = {};
+const year = moment().year();
 Object.assign(Url, { CDN: ["https://cdn.jsdelivr.net/", "https://cdnjs.cloudflare.com/"], Badges: ["https://img.shields.io/", "https://badgen.net/"], GitHub: "https://github.com/" });
 Object.assign(Version, { Bootstrap: "4.6.2", jQuery: "3.7.1", BootstrapIcon: "1.13.2", MomentJS: "2.31.0", jQueryCountdown: "2.2.0" });
 
@@ -20,13 +21,15 @@ $(document).ready(() => {
     /* $("[href$='bootstrap.min.css'],[src$='jquery.min.js'],[href$='bootstrap.bundle.min.js']").on("error", function () {
         location.reload();
     }); */
-    $("script[src*='moment@" + parseInt(Version.MomentJS, 10) + "']").one("error", function () { this.src = Url.CDN[1] + "ajax/libs/moment.js/" + Version.MomentJS + "/moment.min.js"; });
+    $("script[src*='moment@" + parseInt(Version.MomentJS, 10) + "']:eq(0)").one("error", function () { this.src = Url.CDN[1] + "ajax/libs/moment.js/" + Version.MomentJS + "/moment.min.js"; });
+    $("script[src*='moment@" + parseInt(Version.MomentJS, 10) + "']:eq(1)").one("error", function () { this.src = Url.CDN[1] + "ajax/libs/moment.js/" + Version.MomentJS + "/locale/sr.min.js"; });
     $("script[src*='bootstrap@" + parseInt(Version.Bootstrap, 10) + "']").one("error", function () { this.src = Url.CDN[1] + "ajax/libs/bootstrap/" + Version.Bootstrap + "/js/bootstrap.bundle.min.js"; });
     $("script[src*='jquery-coundown@" + parseInt(Version.jQueryCountdown, 10) + "']").one("error", function () { this.src = Url.CDN[1] + "ajax/libs/jquery.countdown/" + Version.jQueryCountdown + "/jquery.countdown.min.js"; });
     // $("<script>").attr("src", Url.CDN[0] + "npm/jquery-migrate@3/dist/jquery-migrate.min.js").one("error", function () { this.src = Url.CDN[1] + "ajax/libs/jquery-migrate/3.6.0/jquery-migrate.min.js" }).insertAfter("script[src*='jquery@3']");
     /*$("script[src*='jquery@3']").after($("<script></script>").on("error", function () {$(this).remove(); $("<script></script>").attr("src", Url.CDN[1] + "ajax/libs/jquery-migrate/4.0.2/jquery-migrate.min.js").insertAfter("script[src*='jquery@3']"); }).attr("src", Url.CDN[0] + "npm/jquery-migrate@4/dist/jquery-migrate.min.js"));*/
     // $("[href$='.min.css'],[src$='.min.js']").attr("crossorigin", "anonymous");
     $("[src$='.min.js']").attr("crossorigin", "anonymous");
+    moment.locale("sr");
     //$("body").css("font-family", "Ubuntu");
     $("body").addClass("ubuntu-regular");
     $("span.ScreenResolution").text(screen.width + "px x " + screen.height + "px");
@@ -35,8 +38,9 @@ $(document).ready(() => {
     $("button#backBtn").on("click", (event) => {
         history.back();
     }).attr("type", "button");
-    $("#godina").text(new Date().getFullYear() + '.');
-    $("#lastmod").html("Ova stranica je poslednji put ažurirana " + new Date(document.lastModified).toLocaleDateString("sr-BA"));
+    $("#godina").text(/*new Date().getFullYear()*/year + '.');
+    // $("#lastmod").html("Ova stranica je poslednji put ažurirana " + new Date(document.lastModified).toLocaleDateString("sr-BA"));
+    $("#lastmod").html("Ova stranica je poslednji put ažurirana " + moment(new Date(document.lastModified)).format("DD.MM.YYYY."));
     /*$("img.BadgenStaticBadge").each((i, e) => {
         const Label = encodeURIComponent($(e).data("label"));
         const Status = encodeURIComponent($(e).data("status"));

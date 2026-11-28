@@ -67,9 +67,9 @@ function playKickStreamer() {
 $(document).ready(() => {
     console.info("Skripta za kontolnu tablu je pokrenuta.");
     const divInputGroup = $("div.input-group");
-    const localeOptions = { locale: "sr-Latn-BA", options: { dateStyle: "full", timeStyle: "short" } };
+    // const localeOptions = { locale: "sr-Latn-BA", options: { dateStyle: "full", timeStyle: "short" } };
     const Url_CP = { Twitch: ["https://api.twitch.tv/", "https://passport.twitch.tv/", "https://www.twitch.tv/"], Accuweather: ["https://www.accuweather.com", "https://oap.accuweather.com"], Livescore: "https://www.livescore.bz", Wikimedia: ["https://meta.wikimedia.org/", "https://upload.wikimedia.org/"], Simpleicons: ["https://simpleicons.org/", "https://cdn.simpleicons.org/"], jsDelivr: ["https://www.jsdelivr.com/", "https://data.jsdelivr.com/"], AutiHrDjevojka: "https://www.auti.hr/djevojkadana/", Steam: "https://store.steampowered.com/" };
-    const OxfordDictionary = { url: "https://www.oxfordlearnersdictionaries.com/external/images/widget_old", version: "2.3.78" };
+    const OxfordDictionary = { url: "https://www.oxfordlearnersdictionaries.com/external/images/widget_old", version: "2.3.82" };
     Object.assign(Version, { FlagIcons: "7.5.0" });
     /* function onSubmit(token) {
         document.querySelector("form#loginForm").submit();
@@ -81,7 +81,7 @@ $(document).ready(() => {
     });
     $("script#skin").text("var fm_inf_1 = 'Arial';");
     $("script[src*='vicevi']").parent("div").addClass("p-2 text-body");
-    $("script[src*='mojtv']").slice(1).siblings("div").addClass("mx-2 my-3 px-1")
+    $("script[src*='mojtv']").slice(1).siblings("div").addClass("mx-2 my-3 px-1");
     $("div.accordion").delay("slow").fadeIn().addClass("mt-3");
 
     /*$("#loginModal").show(1).addClass("bg-secondary").modal({
@@ -168,7 +168,7 @@ $(document).ready(() => {
     $("select#url").on("click", (event) => {
         $("iframe#urlOutput").attr("src", $("#url").val());
     }).addClass("form-control bg-dark text-white");
-    $("[src*='wikimedia'],[src*='wpscdn'],[alt='SPC_logo'],[alt='iqAir_logo']").height(32);
+    $("[src*='messages'],[src*='photos'],[src*='pagespeed'],[src$='.ico']:lt(5),[src*='licdn'],[src*='edgecdn'],[src*='teams'],[src*='vscode']:eq(1),[src*='wikimedia'],[src*='wpscdn'],[alt='SPC_logo'],[alt='iqAir_logo']").height(32);
     //$("[src*='simpleicons']").height(32);
     //$("img.devojkaCarouselIMG").addClass("mx-auto d-block w-auto rounded-lg").attr("loading", "lazy");
     $("img").each((i, e) => {
@@ -344,7 +344,8 @@ $(document).ready(() => {
     $("nav.navbar").delay("slow").fadeIn().css({ "background-color": "#adb5bd", "padding": "2px 16px" });
     $("mark.bg-secondary,a#time_is_link,label:gt(2)").addClass("text-white");
     $("a#time_is_link,span[id$='z609'],span[id$='z600'],span[id$='z60a'],span[id$='z726'],span[id$='z716'],span[id$='z18a'],span[id$='z123'],span[id$='z12b']").css("font-size", "16px");
-    $("span").filter(".fi-au,.fi-ba,.fi-ca,.fi-de,.fi-eu,.fi-fr,.fi-es,.fi-gb,.fi-it,.fi-nz,.fi-ro,.fi-se,.fi-us").addClass("mr-1");
+    // $("span").filter(".fi-au,.fi-ba,.fi-ca,.fi-de,.fi-eu,.fi-fr,.fi-es,.fi-gb,.fi-it,.fi-nz,.fi-ro,.fi-se,.fi-us,.fi-mx").addClass("mr-1");
+    $("span.fi").not(".fi-au:first,.fi-eu:first,.fi-ca:first,.fi-us:first,.fi-xx:first").addClass("mr-1");
     $("span.fi-us").parents("div.card-header").siblings("ul").height(200).addClass("overflow-auto");
     $("i").each((i, e) => {
         $(e).filter(".bi-laptop,.bi-laptop,.bi-tablet,.bi-image,.bi-info-circle,.bi-snapchat,.bi-telegram,.bi-facebook,.bi-messenger,.bi-instagram,.bi-threads,.bi-whatsapp").css("font-size", "xx-large");
@@ -414,14 +415,14 @@ $(document).ready(() => {
         $(e).find("div.modal-footer").find("a").addClass("text-light");
         $(e).filter("#CarService").find("th:eq(2)").addClass("w-50");
         // $(e).filter("#CarService").find("td")/*.filter(":lt(2),:lt(8):gt(5),:lt(14):gt(11)")*/.(":eq(1),:eq(7),:eq(13),:eq(16),:eq(22)").addClass("align-middle");
-        $(e).filter("#CarService").find("time:eq(0)").text(new Date(2024, 5, 18, 8, 53).toLocaleString(localeOptions.locale, localeOptions.options)).parent("td").addClass("align-middle").next().addClass("align-middle");
-        $(e).filter("#CarService").find("time:eq(1)").text(new Date(2025, 0, 22, 15, 4).toLocaleString(localeOptions.locale, localeOptions.options)).parents("tr").attr({ "data-toggle": "tooltip", "data-placement": "top", "title": "Garancija 2 godine na akumulator" });
-        $(e).filter("#CarService").find("time:eq(2)").text(new Date(2025, 0, 28, 14, 22).toLocaleString(localeOptions.locale, localeOptions.options)).parent("td").addClass("align-middle").next().addClass("align-middle");
-        $(e).filter("#CarService").find("time:eq(3)").text(new Date(2025, 4, 23, 14, 16).toLocaleString(localeOptions.locale, localeOptions.options)).parents("tr").attr({ "data-toggle": "tooltip", "data-placement": "top", "title": "Nikada više odvesti auto kod Malog Deje i Mlađe na servis kočnica" });
-        $(e).filter("#CarService").find("time:eq(4)").text(new Date(2025, 4, 24, 14, 0).toLocaleString(localeOptions.locale, localeOptions.options)).parent("td").addClass("align-middle").next().addClass("align-middle");
-        $(e).filter("#CarService").find("time:eq(5)").text(new Date(2025, 7, 6, 12, 4).toLocaleString(localeOptions.locale, localeOptions.options)).parent("td").addClass("align-middle").next().addClass("align-middle");
-        $(e).filter("#CarService").find("time:eq(6)").text(new Date(2026, 2, 3, 12, 15).toLocaleString(localeOptions.locale, localeOptions.options));
-        $(e).filter("#CarService").find("time:eq(7)").text(new Date(2026, 7, 4, 12, 20).toLocaleString(localeOptions.locale, localeOptions.options)).parent("td").addClass("align-middle").next().addClass("align-middle");
+        $(e).filter("#CarService").find("time:eq(0)").text(/*new Date(2024, 5, 18, 8, 53).toLocaleString(localeOptions.locale, localeOptions.options)*/moment("2024-06-18 08:53").format("dddd, DD. MMMM YYYY. HH:mm")).parent("td").addClass("align-middle").next().addClass("align-middle");
+        $(e).filter("#CarService").find("time:eq(1)").text(/*new Date(2025, 0, 22, 15, 4).toLocaleString(localeOptions.locale, localeOptions.options)*/moment("2025-01-22 15:04").format("dddd, DD. MMMM YYYY. HH:mm")).parents("tr").attr({ "data-toggle": "tooltip", "data-placement": "top", "title": "Garancija 2 godine na akumulator" });
+        $(e).filter("#CarService").find("time:eq(2)").text(/*new Date(2025, 0, 28, 14, 22).toLocaleString(localeOptions.locale, localeOptions.options)*/moment("2025-01-28 14:22").format("dddd, DD. MMMM YYYY. HH:mm")).parent("td").addClass("align-middle").next().addClass("align-middle");
+        $(e).filter("#CarService").find("time:eq(3)").text(/*new Date(2025, 4, 23, 14, 16).toLocaleString(localeOptions.locale, localeOptions.options)*/moment("2025-05-23 14:16").format("dddd, DD. MMMM YYYY. HH:mm")).parents("tr").attr({ "data-toggle": "tooltip", "data-placement": "top", "title": "Nikada više odvesti auto kod Malog Deje i Mlađe na servis kočnica" });
+        $(e).filter("#CarService").find("time:eq(4)").text(/*new Date(2025, 4, 24, 14, 0).toLocaleString(localeOptions.locale, localeOptions.options)*/moment("2025-05-24 14:00").format("dddd, DD. MMMM YYYY. HH:mm")).parent("td").addClass("align-middle").next().addClass("align-middle");
+        $(e).filter("#CarService").find("time:eq(5)").text(/*new Date(2025, 7, 6, 12, 4).toLocaleString(localeOptions.locale, localeOptions.options)*/moment("2025-08-06 12:04").format("dddd, DD. MMMM YYYY. HH:mm")).parent("td").addClass("align-middle").next().addClass("align-middle");
+        $(e).filter("#CarService").find("time:eq(6)").text(/*new Date(2026, 2, 3, 12, 15).toLocaleString(localeOptions.locale, localeOptions.options)*/moment("2026-03-03 12:15").format("dddd, DD. MMMM YYYY. HH:mm"));
+        $(e).filter("#CarService").find("time:eq(7)").text(/*new Date(2026, 7, 4, 12, 20).toLocaleString(localeOptions.locale, localeOptions.options)*/moment("2026-08-04 12:20").format("dddd, DD. MMMM YYYY. HH:mm")).parent("td").addClass("align-middle").next().addClass("align-middle");
     }).attr({ "tabindex": "-1", "role": "dialog" });
     $("div.col-sm-8,output").addClass("pt-2");
     $("div.col-sm-8").addClass("px-2");
