@@ -5,7 +5,7 @@ const Url = {};
 const Version = {};
 const year = moment().year();
 Object.assign(Url, { CDN: ["https://cdn.jsdelivr.net/", "https://cdnjs.cloudflare.com/"], Badges: ["https://img.shields.io/", "https://badgen.net/"], GitHub: "https://github.com/" });
-Object.assign(Version, { Bootstrap: "4.6.2", jQuery: "3.7.1", BootstrapIcon: "1.13.2", MomentJS: "2.31.0", jQueryCountdown: "2.2.0" });
+Object.assign(Version, { Bootstrap: "4.6.2", jQuery: "3.8.0", BootstrapIcon: "1.13.2", MomentJS: "2.31.0", jQueryCountdown: "2.2.0" });
 
 $(document).ready(() => {
     const GoogleFontsUrl = ["https://fonts.googleapis.com", "https://fonts.gstatic.com"];

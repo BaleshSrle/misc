@@ -2,6 +2,7 @@
 [![Purge jsDelivr cache](https://github.com/BaleshSrle/misc/actions/workflows/main.yml/badge.svg)](https://github.com/BaleshSrle/misc/actions/workflows/main.yml)
 [![Codeac](https://static.codeac.io/badges/2-250032645.svg "Codeac")](https://app.codeac.io/github/BaleshSrle/misc)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/7ebd66a2d49945a1b1163ad2447ee07a)](https://app.codacy.com/gh/BaleshSrle/misc/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![DeepScan grade](https://deepscan.io/api/teams/30722/projects/32457/branches/1075631/badge/grade.svg)](https://deepscan.io/dashboard#view=project&tid=30722&pid=32457&bid=1075631)
 
 # misc
 Miscellaneous projects on which I'm working on.
